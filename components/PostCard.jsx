@@ -45,6 +45,8 @@ export default function PostCard({ post }) {
           </h2>
         )}
 
+        <img className="rounded-lg border border-border/60" src="https://cdn.district.in/movies-assets/images/cinema/1_Cover-c79c9120-84e5-11f1-908e-4d7d88dba940.jpg" alt="Doomsday" />
+
         <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90 sm:text-[15px]">
           {post.content}
         </p>

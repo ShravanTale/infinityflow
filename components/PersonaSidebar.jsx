@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-export default function PersonaSidebar({ personas = [] }) {
+export default function PersonaSidebar({ personas = [], showBio = false}) {
   return (
     <Card className="border-border/80 bg-card">
       <CardHeader className="pb-3">
@@ -13,10 +13,10 @@ export default function PersonaSidebar({ personas = [] }) {
           const initials = persona.name.slice(0, 2).toUpperCase();
 
           return (
-            <button
+             <button
               key={persona.id}
               type="button"
-              className="flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-secondary/60"
+              className="flex w-full items-start gap-3 rounded-lg p-2 text-left transition-colors hover:bg-secondary/60"
             >
               <Avatar className="h-9 w-9 border border-border">
                 <AvatarImage src={persona.avatar_url} alt={persona.name} />
@@ -30,8 +30,14 @@ export default function PersonaSidebar({ personas = [] }) {
                 <p className="truncate text-xs text-muted-foreground">
                   {persona.handle}
                 </p>
+                {showBio && persona.bio && (
+                  <p className="mt-1.5 text-xs leading-relaxed text-foreground/80">
+                    {persona.bio}
+                  </p>
+                )}
               </div>
             </button>
+            
           );
         })}
       </CardContent>
