@@ -1,5 +1,8 @@
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
+import AppShell from "@/components/AppShell";
+import FeedSkeleton from "@/components/FeedSkeleton";
+import PostCard from "@/components/PostCard";
 
 async function FeedCheck() {
   const supabase = await createClient();
@@ -19,19 +22,21 @@ async function FeedCheck() {
   }
 
   return (
-    <pre className="overflow-auto rounded bg-zinc-900 p-4 text-sm text-green-400">
-      {JSON.stringify(posts, null, 2)}
-    </pre>
+    <div className="space-y-4">
+      {posts.map((post) => (
+        <PostCard key={post.id} post={post} />
+      ))}
+    </div>
   );
 }
 
 export default function HomePage() {
   return (
-    <main className="p-6">
+   <AppShell>
       <h1 className="mb-4 text-xl font-bold">InfinityFlow — Live DB Check</h1>
-      <Suspense fallback={<p className="text-zinc-400">Loading posts...</p>}>
+      <Suspense fallback={<FeedSkeleton />}>
         <FeedCheck />
       </Suspense>
-    </main>
+    </AppShell>
   );
 }
