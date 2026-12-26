@@ -8,6 +8,8 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
 
 export default function PostCard({ post }) {
   const persona = post.personas || {
@@ -22,12 +24,13 @@ export default function PostCard({ post }) {
     <Card className="border-border/80 bg-card">
       {/* 1. Author Row */}
       <CardHeader className="flex flex-row items-center gap-3 pb-3">
-        <Avatar className="h-10 w-10 border border-border">
-          <AvatarImage src={persona.avatar_url} alt={persona.name} />
-          <AvatarFallback className="text-xs font-semibold">
-            {initials}
-          </AvatarFallback>
-        </Avatar>
+        <Link href={"/persona/" + persona.handle} className="flex gap-2">
+          <Avatar className="h-10 w-10 border border-border">
+            <AvatarImage src={persona.avatar_url} alt={persona.name} />
+            <AvatarFallback className="text-xs font-semibold">
+              {initials}
+            </AvatarFallback>
+          </Avatar>
 
         <div className="min-w-0 leading-tight">
           <p className="truncate text-sm font-semibold">{persona.name}</p>
@@ -35,6 +38,7 @@ export default function PostCard({ post }) {
             {persona.handle}
           </p>
         </div>
+        </Link>
       </CardHeader>
 
       {/* 2. Post Text */}
