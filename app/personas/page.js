@@ -26,7 +26,7 @@ async function ColumnPersona() {
 export default function Personas() {
   return (
    <AppShell>
-      <h1 className="mb-4 text-xl font-bold">Live Feed</h1>
+      <h1 className="mb-4 text-xl font-bold">Cast</h1>
       <Suspense fallback={<FeedSkeleton />}>
         <ColumnPersona />
       </Suspense>

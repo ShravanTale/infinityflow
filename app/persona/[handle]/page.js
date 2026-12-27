@@ -6,7 +6,8 @@ import FeedSkeleton from "@/components/FeedSkeleton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-async function PersonaProfile({ handle }) {
+async function PersonaProfile({ params }) {
+  const { handle } = await params;
   const supabase = await createClient();
 
   // Turns URL-encoded "%40" back into "@" if your handles start with "@"
@@ -89,12 +90,11 @@ async function PersonaProfile({ handle }) {
 }
 
 export default async function PersonaProfilePage({ params }) {
-  const { handle } = await params;
 
   return (
     <AppShell>
       <Suspense fallback={<FeedSkeleton />}>
-        <PersonaProfile handle={handle} />
+        <PersonaProfile params={params} />
       </Suspense>
     </AppShell>
   );

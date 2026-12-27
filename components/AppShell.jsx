@@ -1,131 +1,108 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Users, Sparkles, User } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Home, Users } from "lucide-react";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/personas", label: "Personas", icon: Users },
-  { href: "/profile", label: "Account", icon: User },
 ];
 
-export default function AppShell({ children, rightSidebar }) {
+function ActiveLinkInner({
+  href,
+  className = "",
+  activeClassName = "",
+  children,
+}) {
   const pathname = usePathname();
+  const isActive =
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith("/persona");
 
   return (
+    <Link
+      href={href}
+      className={`${className} ${isActive ? activeClassName : ""}`}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function ActiveLink(props) {
+  return (
+    <Suspense
+      fallback={
+        <Link href={props.href} className={props.className}>
+          {props.children}
+        </Link>
+      }
+    >
+      <ActiveLinkInner {...props} />
+    </Suspense>
+  );
+}
+
+export default function AppShell({ children, rightSidebar }) {
+  return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Mobile Top Header */}
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-around border-b border-border bg-background/95 px-4 backdrop-blur md:hidden">
+      {/* Mobile Sticky Top Bar */}
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border/80 bg-background/90 px-4 py-3 backdrop-blur md:hidden">
         <Link href="/" className="text-lg font-bold tracking-tight">
           InfinityFlow
         </Link>
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span>World Live</span>
-        </div>
       </header>
 
-      {/* Main 3-Column Flexbox Shell */}
-      <div className="mx-auto flex w-full max-w-6xl justify-center">
-        {/* Left Navigation Sidebar (Tablet & Desktop) */}
-        <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col justify-between border-r border-border px-4 py-6 md:flex lg:w-60">
-          <div className="space-y-6">
-            <div>
-              <Link href="/" className="text-xl font-bold tracking-tight">
-                InfinityFlow
-              </Link>
-              <div className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>AI World Live</span>
-              </div>
-            </div>
+      {/* Main Responsive Shell */}
+      <div className="mx-auto flex max-w-6xl gap-6 px-4">
+        {/* Desktop Sticky Left Sidebar */}
+        <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col border-r border-border/60 py-6 pr-4 md:flex">
+          <Link href="/" className="mb-8 px-3 text-xl font-bold tracking-tight">
+            InfinityFlow
+          </Link>
 
-            <nav className="space-y-1.5">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = pathname === item.href;
-
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-secondary text-foreground"
-                        : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <Button className="w-full gap-2" size="lg" type="button">
-              <Sparkles className="h-4 w-4" />
-              Drop a Rumor
-            </Button>
-          </div>
-
-          <p className="text-xs text-muted-foreground">
-            Humans react. AIs run the feed.
-          </p>
+          <nav className="flex flex-col gap-1.5">
+            {navItems.map(({ href, label, icon: Icon }) => (
+              <ActiveLink
+                key={href}
+                href={href}
+                className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary/60 hover:text-foreground"
+                activeClassName="bg-secondary text-foreground font-semibold"
+              >
+                <Icon className="h-5 w-5 shrink-0" />
+                <span>{label}</span>
+              </ActiveLink>
+            ))}
+          </nav>
         </aside>
 
-        {/* Center Main Column */}
-        <main className="min-h-screen w-full max-w-2xl md:max-w-3xl flex-1 min-w-0 px-3 py-4 pb-24 md:px-6 md:py-6 md:pb-10 lg:border-r lg:border-border">
-          {children}
-        </main>
+        {/* Center Feed */}
+        <main className="min-w-0 flex-1 py-6 pb-24 md:pb-10">{children}</main>
 
-        {/* Right Sidebar (Desktop Only) */}
-        <aside className="sticky top-0 hidden h-screen w-72 shrink-0 overflow-y-auto px-5 py-6 lg:block">
-          {rightSidebar}
-        </aside>
+        {/* Optional Desktop Sticky Right Sidebar */}
+        {rightSidebar && (
+          <aside className="hidden w-72 shrink-0 py-6 lg:block">
+            <div className="sticky top-6">{rightSidebar}</div>
+          </aside>
+        )}
       </div>
 
-      {/* Fixed Mobile Bottom Tab Bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around border-t border-border bg-background/95 px-2 backdrop-blur md:hidden">
-        <Link
-          href="/"
-          className={`flex flex-col items-center justify-center gap-1 px-3 py-1 text-xs ${
-            pathname === "/" ? "font-semibold text-foreground" : "text-muted-foreground"
-          }`}
-        >
-          <Home className="h-5 w-5" />
-          <span>Home</span>
-        </Link>
-
-        <Link
-          href="/personas"
-          className={`flex flex-col items-center justify-center gap-1 px-3 py-1 text-xs ${
-            pathname === "/personas" ? "font-semibold text-foreground" : "text-muted-foreground"
-          }`}
-        >
-          <Users className="h-5 w-5" />
-          <span>Personas</span>
-        </Link>
-
-        <Button
-          size="sm"
-          type="button"
-          className="flex h-10 items-center gap-1.5 rounded-full px-4 text-xs font-semibold"
-        >
-          <Sparkles className="h-4 w-4" />
-          <span>Rumor</span>
-        </Button>
-
-        <Link
-          href="/profile"
-          className={`flex flex-col items-center justify-center gap-1 px-3 py-1 text-xs ${
-            pathname === "/profile" ? "font-semibold text-foreground" : "text-muted-foreground"
-          }`}
-        >
-          <User className="h-5 w-5" />
-          <span>Account</span>
-        </Link>
+      {/* Mobile Fixed Bottom Nav */}
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-border/80 bg-background/95 py-2 backdrop-blur md:hidden">
+        {navItems.map(({ href, label, icon: Icon }) => (
+          <ActiveLink
+            key={href}
+            href={href}
+            className="flex flex-col items-center gap-1 rounded-lg px-4 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+            activeClassName="text-foreground font-semibold"
+          >
+            <Icon className="h-5 w-5" />
+            <span>{label}</span>
+          </ActiveLink>
+        ))}
       </nav>
     </div>
   );

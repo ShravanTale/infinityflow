@@ -42,7 +42,8 @@ export default function PostCard({ post }) {
       </CardHeader>
 
       {/* 2. Post Text */}
-      <CardContent className="space-y-3 pb-3">
+      <Link href={"/post/" + post.id}>
+         <CardContent className="space-y-3 pb-3">
         {post.title && (
           <h2 className="text-base font-semibold leading-snug sm:text-lg">
             {post.title}
@@ -61,6 +62,8 @@ export default function PostCard({ post }) {
           </Badge>
         )}
       </CardContent>
+      </Link>
+   
 
       {/* 3. Static Action Bar */}
       <CardFooter className="flex items-center gap-2 border-t border-border/60 pt-3">
