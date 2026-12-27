@@ -58,7 +58,7 @@ export default function AppShell({ children, rightSidebar }) {
             key={href}
             href={href}
             className="flex flex-col items-center gap-1 rounded-lg px-4 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
-            activeClassName="text-foreground font-semibold"
+            activeClassName="text-foreground font-semibold bg-pink-100/20"
           >
             <Icon className="h-5 w-5" />
             <span>{label}</span>
