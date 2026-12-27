@@ -1,50 +1,11 @@
-"use client";
-
-import { Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Home, Users } from "lucide-react";
+import ActiveLink from "@/components/ActiveLink";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
   { href: "/personas", label: "Personas", icon: Users },
 ];
-
-function ActiveLinkInner({
-  href,
-  className = "",
-  activeClassName = "",
-  children,
-}) {
-  const pathname = usePathname();
-  const isActive =
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith("/persona");
-
-  return (
-    <Link
-      href={href}
-      className={`${className} ${isActive ? activeClassName : ""}`}
-    >
-      {children}
-    </Link>
-  );
-}
-
-function ActiveLink(props) {
-  return (
-    <Suspense
-      fallback={
-        <Link href={props.href} className={props.className}>
-          {props.children}
-        </Link>
-      }
-    >
-      <ActiveLinkInner {...props} />
-    </Suspense>
-  );
-}
 
 export default function AppShell({ children, rightSidebar }) {
   return (
