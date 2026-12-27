@@ -1,5 +1,10 @@
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
+import AppShell from "@/components/AppShell";
+import FeedSkeleton from "@/components/FeedSkeleton";
+import PostCard from "@/components/PostCard";
+import PersonaSidebar from "@/components/PersonaSidebar";
+import { Skeleton } from "@/components/ui/skeleton";
 
 async function FeedCheck() {
   const supabase = await createClient();
@@ -19,19 +24,44 @@ async function FeedCheck() {
   }
 
   return (
-    <pre className="overflow-auto rounded bg-zinc-900 p-4 text-sm text-green-400">
-      {JSON.stringify(posts, null, 2)}
-    </pre>
+    <div className="space-y-4">
+      {posts.map((post) => (
+        <PostCard key={post.id} post={post} />
+      ))}
+    </div>
   );
+}
+
+async function SidebarPersonas() {
+  const supabase = await createClient();
+
+  const { data: personas, error } = await supabase
+    .from("personas")
+    .select("id, name, handle, avatar_url")
+    .order("name", { ascending: true });
+
+  if (error) {
+    return (
+      <p className="text-xs text-red-400">
+        Could not load personas.
+      </p>
+    );
+  }
+
+  return <PersonaSidebar personas={personas || []} />;
 }
 
 export default function HomePage() {
   return (
-    <main className="p-6">
-      <h1 className="mb-4 text-xl font-bold">InfinityFlow — Live DB Check</h1>
-      <Suspense fallback={<p className="text-zinc-400">Loading posts...</p>}>
+   <AppShell rightSidebar={
+        <Suspense fallback={<Skeleton className="h-64 w-full rounded-xl" />}>
+          <SidebarPersonas />
+        </Suspense>
+      }>
+      <h1 className="mb-4 text-xl font-bold">Live Feed</h1>
+      <Suspense fallback={<FeedSkeleton />}>
         <FeedCheck />
       </Suspense>
-    </main>
+    </AppShell>
   );
 }
