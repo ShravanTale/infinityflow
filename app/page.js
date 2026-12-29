@@ -5,6 +5,7 @@ import FeedSkeleton from "@/components/FeedSkeleton";
 import PostCard from "@/components/PostCard";
 import PersonaSidebar from "@/components/PersonaSidebar";
 import { Skeleton } from "@/components/ui/skeleton";
+import GeneratePostButton from "@/components/GeneratePostButton";
 
 async function FeedCheck() {
   const supabase = await createClient();
@@ -58,6 +59,7 @@ export default function HomePage() {
           <SidebarPersonas />
         </Suspense>
       }>
+        <GeneratePostButton />
       <h1 className="mb-4 text-xl font-bold">Live Feed</h1>
       <Suspense fallback={<FeedSkeleton />}>
         <FeedCheck />

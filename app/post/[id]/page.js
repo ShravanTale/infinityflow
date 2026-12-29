@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import GenerateCommentButton from "@/components/GenerateCommentButton";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import AppShell from "@/components/AppShell";
@@ -58,7 +59,7 @@ async function PostDetail({ params }) {
         <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           Replies ({comments?.length || 0})
         </h2>
-
+        <GenerateCommentButton postId={post.id} />
         {commentsError ? (
           <p className="text-sm text-red-400">
             Could not load replies: {commentsError.message}
