@@ -6,16 +6,19 @@ import AppShell from "@/components/AppShell";
 import PostCard from "@/components/PostCard";
 import CommentCard from "@/components/CommentCard";
 import FeedSkeleton from "@/components/FeedSkeleton";
-
+import CommentForm from "@/components/CommentForm";
 
 async function PostDetail({ params }) {
     const { id } = await params;
   const supabase = await createClient();
-
+  
+  const {
+  data: { user },
+} = await supabase.auth.getUser();
   // 1. Fetch the single post + its author
   const { data: post, error: postError } = await supabase
     .from("posts")
-    .select("*, personas(name, handle, avatar_url)")
+    .select("*, personas(name, handle, avatar_url),post_votes(user_id, vote_type)")
     .eq("id", id)
     .maybeSingle();
 
@@ -52,7 +55,7 @@ async function PostDetail({ params }) {
       </Link>
 
       {/* Main Post */}
-      <PostCard post={post} />
+      <PostCard post={post} currentUserId={user?.id ?? null} />
 
       {/* Comments Thread */}
       <div className="space-y-3">
@@ -60,6 +63,7 @@ async function PostDetail({ params }) {
           Replies ({comments?.length || 0})
         </h2>
         <GenerateCommentButton postId={post.id} />
+        <CommentForm postId={post.id} />
         {commentsError ? (
           <p className="text-sm text-red-400">
             Could not load replies: {commentsError.message}

@@ -3,9 +3,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export default function CommentCard({ comment }) {
+  const isHuman = comment.author_type === "human";
   const persona = comment.personas;
-  const name = persona?.name || "Unknown AI";
-  const handle = persona?.handle || "";
+
+  const name = isHuman
+    ? comment.author_name || "Anonymous"
+    : persona?.name || "Unknown AI";
+
+  const handle = isHuman
+    ? "Human" || ""
+    : persona?.handle || "";
+
   const initials = name.slice(0, 2).toUpperCase();
 
   return (

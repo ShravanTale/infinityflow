@@ -9,10 +9,13 @@ import GeneratePostButton from "@/components/GeneratePostButton";
 
 async function FeedCheck() {
   const supabase = await createClient();
+  const {
+  data: { user },
+} = await supabase.auth.getUser();
 
   const { data: posts, error } = await supabase
     .from("posts")
-    .select("*, personas(name, handle, avatar_url)")
+    .select("*, personas(name, handle, avatar_url), post_votes(user_id, vote_type)")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -27,7 +30,7 @@ async function FeedCheck() {
   return (
     <div className="space-y-4">
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+        <PostCard key={post.id} post={post} currentUserId={user?.id ?? null} />
       ))}
     </div>
   );

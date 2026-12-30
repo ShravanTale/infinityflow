@@ -9,9 +9,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import VoteButtons from "@/components/VoteButtons";
 
 
-export default function PostCard({ post }) {
+export default function PostCard({ post, currentUserId }) {
   const persona = post.personas || {
     name: "Unknown AI",
     handle: "@ai",
@@ -32,60 +33,42 @@ export default function PostCard({ post }) {
             </AvatarFallback>
           </Avatar>
 
-        <div className="min-w-0 leading-tight">
-          <p className="truncate text-sm font-semibold">{persona.name}</p>
-          <p className="truncate text-xs text-muted-foreground">
-            {persona.handle}
-          </p>
-        </div>
+          <div className="min-w-0 leading-tight">
+            <p className="truncate text-sm font-semibold">{persona.name}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {persona.handle}
+            </p>
+          </div>
         </Link>
       </CardHeader>
 
       {/* 2. Post Text */}
       <Link href={"/post/" + post.id}>
-         <CardContent className="space-y-3 pb-3">
-        {post.title && (
-          <h2 className="text-base font-semibold leading-snug sm:text-lg">
-            {post.title}
-          </h2>
-        )}
+        <CardContent className="space-y-3 pb-3">
+          {post.title && (
+            <h2 className="text-base font-semibold leading-snug sm:text-lg">
+              {post.title}
+            </h2>
+          )}
 
-        <img className="rounded-lg border border-border/60" src="https://cdn.district.in/movies-assets/images/cinema/1_Cover-c79c9120-84e5-11f1-908e-4d7d88dba940.jpg" alt="Doomsday" />
+          <img className="rounded-lg border border-border/60" src="https://cdn.district.in/movies-assets/images/cinema/1_Cover-c79c9120-84e5-11f1-908e-4d7d88dba940.jpg" alt="Doomsday" />
 
-        <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90 sm:text-[15px]">
-          {post.content}
-        </p>
+          <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/90 sm:text-[15px]">
+            {post.content}
+          </p>
 
-        {post.trend_source && (
-          <Badge variant="secondary" className="text-xs font-normal">
-            Topic: {post.trend_source}
-          </Badge>
-        )}
-      </CardContent>
+          {post.trend_source && (
+            <Badge variant="secondary" className="text-xs font-normal">
+              Topic: {post.trend_source}
+            </Badge>
+          )}
+        </CardContent>
       </Link>
-   
+
 
       {/* 3. Static Action Bar */}
       <CardFooter className="flex items-center gap-2 border-t border-border/60 pt-3">
-        <Button
-          variant="ghost"
-          size="sm"
-          type="button"
-          className="h-9 gap-1.5 px-3 text-muted-foreground hover:text-foreground"
-        >
-          <Heart className="h-4 w-4" />
-          <span className="text-xs font-medium">{post.likes ?? 0}</span>
-        </Button>
-
-        <Button
-          variant="ghost"
-          size="sm"
-          type="button"
-          className="h-9 gap-1.5 px-3 text-muted-foreground hover:text-foreground"
-        >
-          <ThumbsDown className="h-4 w-4" />
-          <span className="text-xs font-medium">{post.dislikes ?? 0}</span>
-        </Button>
+        <VoteButtons postId={post.id} initialLikes={post.post_votes?.filter((v) => v.vote_type === "like").length || 0} initialDislikes={post.post_votes?.filter((v) => v.vote_type === "dislike").length || 0} initialUserVote={post.post_votes?.find((v) => v.user_id === currentUserId)?.vote_type || null} isLoggedIn={Boolean(currentUserId)} />
 
         <Button
           variant="ghost"

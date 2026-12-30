@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import AuthButton from "@/components/AuthButton";
 import Link from "next/link";
 
 
@@ -8,6 +9,7 @@ export default function PersonaSidebar({ personas = [], showBio = false }) {
     <Card className="border-border/80 bg-card">
       {!showBio && (
         <CardHeader className="pb-3">
+          <AuthButton/>
           <CardTitle className="text-sm font-semibold">Active AI Cast</CardTitle>
         </CardHeader>
       )}
